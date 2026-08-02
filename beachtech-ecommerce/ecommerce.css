@@ -1,0 +1,584 @@
+/* ============================================
+   RESET E CONFIGURAÇÕES GLOBAIS
+   Remove margens e espaçamentos padrão do navegador
+   ============================================ */
+* {
+  margin: 0; /* Remove margem externa de todos os elementos */
+  padding: 0; /* Remove espaçamento interno de todos os elementos */
+  box-sizing: border-box; /* Faz o padding e border ficarem dentro da largura/altura definida */
+}
+
+/* --------------------------------------------
+   VARIÁVEIS DE CORES E ESTILOS
+   Define cores que serão usadas em todo o site
+   Para usar: var(--nome-da-variavel)
+   -------------------------------------------- */
+:root {
+  --primary-color: #2563eb; /* Azul principal do site */
+  --primary-hover: #1d4ed8; /* Azul mais escuro para hover (mouse em cima) */
+  --secondary-color: #64748b; /* Cor secundária (cinza azulado) */
+  --success-color: #10b981; /* Verde para mensagens de sucesso */
+  --error-color: #ef4444; /* Vermelho para mensagens de erro */
+  --text-color: #1e293b; /* Cor do texto principal (cinza escuro) */
+  --text-light: #64748b; /* Cor do texto mais claro */
+  --bg-color: #f8fafc; /* Cor de fundo da página (cinza bem claro) */
+  --white: #ffffff; /* Branco puro */
+  --border-color: #e2e8f0; /* Cor das bordas */
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.1); /* Sombra pequena */
+  --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.1); /* Sombra grande */
+  --card-hover: 0 15px 35px rgba(0, 0, 0, 0.15); /* Sombra para hover em cards */
+}
+
+/* --------------------------------------------
+   ESTILO DO CORPO DA PÁGINA
+   Define a aparência geral de toda a página
+   -------------------------------------------- */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; /* Fonte do sistema */
+  line-height: 1.6; /* Espaçamento entre linhas do texto */
+  color: var(--text-color); /* Cor do texto */
+  background-color: var(--bg-color); /* Cor de fundo */
+}
+
+/* --------------------------------------------
+   CONTAINER
+   Centraliza o conteúdo e define largura máxima
+   -------------------------------------------- */
+.container {
+  max-width: 1200px; /* Largura máxima do conteúdo */
+  margin: 0 auto; /* Centraliza horizontalmente */
+  padding: 0 20px; /* Espaçamento interno nas laterais */
+}
+
+/* ============================================
+   CABEÇALHO (HEADER)
+   Parte superior do site com logo e menu
+   ============================================ */
+.site-header {
+  /* Para usar imagem de fundo, descomente a linha abaixo e comente o background linear-gradient */
+  /* background: url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1920"); */
+  background: url("https://cdn.magicdecor.in/com/2024/08/28151121/Aasma-Beach-Sunset-Serenity-Wallpaper-Mural.jpg");
+  
+  /* Configurações caso use imagem de fundo */
+  background-size: cover; /* Faz a imagem cobrir toda a área */
+  background-position: center; /* Centraliza a imagem */
+  background-repeat: no-repeat; /* Não repete a imagem */
+  
+  color: var(--white); /* Texto branco */
+  padding: 2rem 0; /* Espaçamento interno superior e inferior */
+  box-shadow: var(--shadow-lg); /* Sombra grande */
+  position: relative; /* Permite posicionar elementos dentro */
+}
+
+/* Sobreposição escura para melhorar legibilidade do texto (caso use imagem) */
+.site-header::before {
+  content: ""; /* Necessário para o pseudo-elemento aparecer */
+  position: absolute; /* Posiciona sobre o header */
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.3); /* Camada preta semi-transparente */
+  z-index: 1; /* Fica atrás do texto */
+}
+
+.header-inner {
+  position: relative; /* Cria contexto de empilhamento */
+  z-index: 2; /* Fica acima da sobreposição escura */
+  text-align: center; /* Centraliza o texto */
+}
+
+/* Logo do site */
+.logo {
+  font-size: 2.5rem; /* Tamanho grande da fonte */
+  font-weight: 700; /* Negrito pesado */
+  margin-bottom: 0.5rem; /* Espaço abaixo */
+  letter-spacing: -0.5px; /* Aproxima levemente as letras */
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2); /* Sombra no texto para destacar */
+}
+
+/* Slogan/frase do site */
+.slogan {
+  font-size: 1.1rem; /* Tamanho médio */
+  margin-bottom: 1.5rem; /* Espaço abaixo */
+  opacity: 0.95; /* Levemente transparente */
+}
+
+/* --------------------------------------------
+   MENU DE NAVEGAÇÃO
+   -------------------------------------------- */
+.barra_de_navegacao {
+  display: flex; /* Coloca os links lado a lado */
+  justify-content: center; /* Centraliza os links */
+  gap: 1rem; /* Espaço entre os links */
+  flex-wrap: wrap; /* Permite quebrar linha em telas pequenas */
+}
+
+/* Estilo de cada link do menu */
+.barra_de_navegacao a {
+  color: var(--white); /* Texto branco */
+  text-decoration: none; /* Remove sublinhado */
+  padding: 0.6rem 1.2rem; /* Espaçamento interno */
+  border-radius: 8px; /* Cantos arredondados */
+  transition: all 0.3s ease; /* Animação suave de 0.3 segundos */
+  font-weight: 500; /* Negrito médio */
+  background-color: rgba(255, 255, 255, 0.1); /* Fundo branco semi-transparente */
+}
+
+/* Quando passa o mouse sobre o link */
+.barra_de_navegacao a:hover {
+  background-color: rgba(255, 255, 255, 0.2); /* Fundo mais visível */
+  transform: translateY(-2px); /* Move 2 pixels para cima */
+}
+
+/* Link da página atual */
+.barra_de_navegacao a[aria-current="page"] {
+  background-color: rgba(255, 255, 255, 0.25); /* Fundo ainda mais visível */
+  font-weight: 600; /* Mais negrito */
+}
+
+/* ============================================
+   CONTEÚDO PRINCIPAL
+   ============================================ */
+main {
+  min-height: calc(100vh - 250px); /* Altura mínima: altura da tela menos header e footer */
+  padding: 3rem 0; /* Espaçamento superior e inferior */
+}
+
+/* ============================================
+   SEÇÃO DE PRODUTOS
+   ============================================ */
+.produtos {
+  margin-bottom: 4rem; /* Espaço grande abaixo da seção */
+}
+
+/* Título da seção */
+.produtos h2 {
+  font-size: 2.5rem; /* Tamanho grande */
+  color: var(--text-color); /* Cor do texto */
+  margin-bottom: 2rem; /* Espaço abaixo */
+  text-align: center; /* Centralizado */
+  position: relative; /* Para adicionar linha decorativa */
+  padding-bottom: 1rem; /* Espaço para a linha */
+}
+
+/* Linha decorativa abaixo do título */
+.produtos h2::after {
+  content: ""; /* Necessário para o pseudo-elemento aparecer */
+  position: absolute; /* Posiciona em relação ao título */
+  bottom: 0; /* Cola no fundo */
+  left: 50%; /* Começa no centro */
+  transform: translateX(-50%); /* Centraliza perfeitamente */
+  width: 100px; /* Largura da linha */
+  height: 4px; /* Espessura da linha */
+  background: linear-gradient(90deg, var(--primary-color), #60a5fa); /* Gradiente azul */
+  border-radius: 2px; /* Cantos arredondados */
+}
+
+/* --------------------------------------------
+   GRADE DE PRODUTOS
+   Grade responsiva com os cards dos produtos
+   -------------------------------------------- */
+.grade-produtos {
+  display: grid; /* Usa sistema de grade */
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Colunas que se adaptam automaticamente */
+  gap: 2rem; /* Espaço entre os cards */
+  margin-top: 2rem; /* Espaço acima da grade */
+}
+
+/* ============================================
+   CARDS DE PRODUTOS
+   Cada produto individual
+   ============================================ */
+.card {
+  background: var(--white); /* Fundo branco */
+  border-radius: 12px; /* Cantos bem arredondados */
+  overflow: hidden; /* Esconde conteúdo que sair do card */
+  box-shadow: var(--shadow); /* Sombra pequena */
+  transition: all 0.3s ease; /* Animação suave */
+  display: flex; /* Usa flexbox */
+  flex-direction: column; /* Organiza elementos em coluna */
+}
+
+/* Efeito quando passa o mouse sobre o card */
+.card:hover {
+  transform: translateY(-8px); /* Move 8 pixels para cima */
+  box-shadow: var(--card-hover); /* Sombra maior e mais intensa */
+}
+
+/* Imagem do produto */
+.card img {
+  width: 100%; /* Ocupa toda a largura do card */
+  height: 250px; /* Altura fixa */
+  object-fit: cover; /* Cobre o espaço sem distorcer */
+  object-position: center; /* Centraliza a imagem */
+  transition: transform 0.3s ease; /* Animação suave no zoom */
+}
+
+/* Zoom na imagem quando passa o mouse no card */
+.card:hover img {
+  transform: scale(1.05); /* Aumenta 5% */
+}
+
+/* Título do produto */
+.card h3 {
+  font-size: 1.1rem; /* Tamanho médio */
+  color: var(--text-color); /* Cor do texto */
+  padding: 1rem 1rem 0.5rem; /* Espaçamento interno */
+  line-height: 1.4; /* Espaçamento entre linhas */
+  min-height: 70px; /* Altura mínima para alinhar os cards */
+}
+
+/* Descrição do produto */
+.card p {
+  color: var(--text-light); /* Texto cinza claro */
+  padding: 0 1rem 1rem; /* Espaçamento interno */
+  flex-grow: 1; /* Ocupa o espaço disponível */
+  font-size: 0.95rem; /* Fonte um pouco menor */
+}
+
+/* ============================================
+   TEXTO INTRODUTÓRIO
+   Aparece abaixo do título nas páginas
+   ============================================ */
+.intro {
+  text-align: center; /* Centraliza o texto */
+  color: var(--text-light); /* Cor cinza clara */
+  font-size: 1.1rem; /* Tamanho um pouco maior */
+  margin-bottom: 2rem; /* Espaço abaixo */
+  max-width: 800px; /* Largura máxima */
+  margin-left: auto; /* Centraliza horizontalmente */
+  margin-right: auto; /* Centraliza horizontalmente */
+}
+
+/* ============================================
+   PÁGINA DO CARRINHO - RESUMO DO PEDIDO
+   Seção que mostra o total e botão de finalizar
+   ============================================ */
+.resumo-carrinho {
+  background: var(--white); /* Fundo branco */
+  padding: 2.5rem; /* Espaçamento interno */
+  border-radius: 12px; /* Cantos arredondados */
+  box-shadow: var(--shadow-lg); /* Sombra grande */
+  margin-top: 3rem; /* Espaço acima */
+  max-width: 600px; /* Largura máxima */
+  margin-left: auto; /* Centraliza */
+  margin-right: auto; /* Centraliza */
+}
+
+/* Título do resumo */
+.resumo-carrinho h2 {
+  font-size: 1.8rem; /* Tamanho grande */
+  color: var(--text-color); /* Cor do texto */
+  margin-bottom: 1.5rem; /* Espaço abaixo */
+  text-align: center; /* Centralizado */
+  border-bottom: 2px solid var(--border-color); /* Linha embaixo */
+  padding-bottom: 1rem; /* Espaço para a linha */
+}
+
+/* Lista de itens do resumo */
+.lista-resumo {
+  list-style: none; /* Remove marcadores da lista */
+  padding: 0; /* Remove espaçamento */
+  margin-bottom: 2rem; /* Espaço abaixo */
+}
+
+.lista-resumo li {
+  display: flex; /* Coloca nome e preço lado a lado */
+  justify-content: space-between; /* Nome à esquerda, preço à direita */
+  padding: 1rem; /* Espaçamento interno */
+  border-bottom: 1px solid var(--border-color); /* Linha divisória */
+  color: var(--text-color); /* Cor do texto */
+  transition: background 0.2s ease; /* Animação suave */
+}
+
+/* Efeito ao passar mouse sobre item */
+.lista-resumo li:hover {
+  background: var(--bg-color); /* Fundo cinza claro */
+}
+
+/* Container dos cálculos (subtotal, frete, total) */
+.calculos {
+  margin-bottom: 2rem; /* Espaço abaixo */
+  padding: 1.5rem; /* Espaçamento interno */
+  background: var(--bg-color); /* Fundo cinza claro */
+  border-radius: 8px; /* Cantos arredondados */
+}
+
+/* Cada linha de cálculo (subtotal, frete) */
+.linha-calculo {
+  display: flex; /* Coloca texto e valor lado a lado */
+  justify-content: space-between; /* Texto à esquerda, valor à direita */
+  padding: 0.5rem 0; /* Espaçamento vertical */
+  color: var(--text-color); /* Cor do texto */
+  font-size: 1rem; /* Tamanho normal */
+}
+
+/* Linha do TOTAL (maior e destacada) */
+.linha-total {
+  display: flex; /* Coloca texto e valor lado a lado */
+  justify-content: space-between; /* Texto à esquerda, valor à direita */
+  padding: 1rem 0; /* Espaçamento maior */
+  margin-top: 1rem; /* Espaço acima */
+  border-top: 2px solid var(--primary-color); /* Linha azul no topo */
+  font-size: 1.3rem; /* Fonte maior */
+  color: var(--primary-color); /* Texto azul */
+  font-weight: 700; /* Negrito pesado */
+}
+
+/* Botão de finalizar compra */
+.btn-finalizar {
+  width: 100%; /* Ocupa toda a largura */
+  padding: 1rem 2rem; /* Espaçamento interno */
+  background: var(--primary-color); /* Fundo azul */
+  color: var(--white); /* Texto branco */
+  border: none; /* Remove borda */
+  border-radius: 8px; /* Cantos arredondados */
+  font-size: 1.1rem; /* Fonte um pouco maior */
+  font-weight: 600; /* Negrito */
+  cursor: pointer; /* Muda cursor para mãozinha */
+  transition: all 0.3s ease; /* Animação suave */
+  margin-top: 1rem; /* Espaço acima */
+}
+
+/* Efeito ao passar mouse sobre o botão */
+.btn-finalizar:hover {
+  background: var(--primary-hover); /* Azul mais escuro */
+  transform: translateY(-3px); /* Move para cima */
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4); /* Sombra azul */
+}
+
+/* Mensagem de sucesso após finalizar */
+.mensagem-sucesso {
+  margin-top: 1.5rem; /* Espaço acima */
+  padding: 1.5rem; /* Espaçamento interno */
+  background: #d1fae5; /* Fundo verde claro */
+  color: #065f46; /* Texto verde escuro */
+  border: 2px solid var(--success-color); /* Borda verde */
+  border-radius: 8px; /* Cantos arredondados */
+  text-align: center; /* Centralizado */
+  font-weight: 600; /* Negrito */
+  font-size: 1.1rem; /* Fonte um pouco maior */
+  animation: slideDown 0.5s ease; /* Animação de entrada */
+}
+
+/* Animação de deslizar para baixo */
+@keyframes slideDown {
+  from {
+    opacity: 0; /* Começa invisível */
+    transform: translateY(-20px); /* Começa 20px acima */
+  }
+  to {
+    opacity: 1; /* Termina visível */
+    transform: translateY(0); /* Termina na posição normal */
+  }
+}
+
+/* ============================================
+   SEÇÃO DE NOTÍCIAS
+   ============================================ */
+.noticias {
+  background: var(--white); /* Fundo branco */
+  padding: 2.5rem; /* Espaçamento interno */
+  border-radius: 12px; /* Cantos arredondados */
+  box-shadow: var(--shadow-lg); /* Sombra grande */
+  margin-bottom: 3rem; /* Espaço abaixo */
+}
+
+/* Título da seção de notícias */
+.noticias h2 {
+  font-size: 2rem; /* Tamanho grande */
+  color: var(--text-color); /* Cor do texto */
+  margin-bottom: 2rem; /* Espaço abaixo */
+  text-align: center; /* Centralizado */
+  position: relative; /* Para adicionar linha decorativa */
+  padding-bottom: 1rem; /* Espaço para a linha */
+}
+
+/* Linha decorativa abaixo do título de notícias */
+.noticias h2::after {
+  content: ""; /* Necessário para o pseudo-elemento aparecer */
+  position: absolute; /* Posiciona em relação ao título */
+  bottom: 0; /* Cola no fundo */
+  left: 50%; /* Começa no centro */
+  transform: translateX(-50%); /* Centraliza perfeitamente */
+  width: 80px; /* Largura da linha */
+  height: 3px; /* Espessura da linha */
+  background: var(--primary-color); /* Cor azul */
+  border-radius: 2px; /* Cantos arredondados */
+}
+
+/* Cada notícia individual */
+.noticia {
+  padding: 1.5rem; /* Espaçamento interno */
+  border-left: 4px solid var(--primary-color); /* Borda azul à esquerda */
+  background: var(--bg-color); /* Fundo cinza claro */
+  border-radius: 8px; /* Cantos arredondados */
+  margin-bottom: 1.5rem; /* Espaço entre notícias */
+  transition: all 0.3s ease; /* Animação suave */
+}
+
+/* Efeito quando passa o mouse sobre a notícia */
+.noticia:hover {
+  transform: translateX(5px); /* Move 5 pixels para a direita */
+  box-shadow: var(--shadow); /* Adiciona sombra */
+}
+
+/* Título de cada notícia */
+.noticia h3 {
+  font-size: 1.3rem; /* Tamanho médio-grande */
+  color: var(--primary-color); /* Título azul */
+  margin-bottom: 0.75rem; /* Espaço abaixo */
+}
+
+/* Texto da notícia */
+.noticia p {
+  color: var(--text-color); /* Cor do texto */
+  line-height: 1.6; /* Espaçamento entre linhas */
+}
+
+/* ============================================
+   RODAPÉ (FOOTER)
+   Parte inferior da página
+   ============================================ */
+.site-footer {
+  background-color: var(--text-color); /* Fundo cinza escuro */
+  color: var(--white); /* Texto branco */
+  padding: 2rem 0; /* Espaçamento superior e inferior */
+  text-align: center; /* Texto centralizado */
+  margin-top: 3rem; /* Espaço grande acima */
+}
+
+.site-footer p {
+  margin: 0; /* Remove margem */
+  font-size: 0.95rem; /* Fonte um pouco menor */
+}
+
+/* ============================================
+   RESPONSIVIDADE
+   Ajustes para diferentes tamanhos de tela
+   ============================================ */
+
+/* --------------------------------------------
+   TABLETS E TELAS MÉDIAS (até 768px)
+   -------------------------------------------- */
+@media (max-width: 768px) {
+  /* Logo menor */
+  .logo {
+    font-size: 2rem; /* Reduz o tamanho */
+  }
+
+  /* Slogan menor */
+  .slogan {
+    font-size: 1rem; /* Reduz o tamanho */
+  }
+
+  /* Menu em coluna (um link embaixo do outro) */
+  .barra_de_navegacao {
+    flex-direction: column; /* Muda de linha para coluna */
+    gap: 0.5rem; /* Reduz o espaço entre os links */
+  }
+
+  /* Cada link do menu ocupa toda a largura */
+  .barra_de_navegacao a {
+    display: block; /* Cada link em uma linha */
+    text-align: center; /* Centraliza o texto */
+  }
+
+  /* Títulos menores */
+  .produtos h2,
+  .noticias h2 {
+    font-size: 2rem; /* Reduz o tamanho */
+  }
+
+  /* Grade de produtos com 2 colunas em tablets */
+  .grade-produtos {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Colunas menores */
+    gap: 1.5rem; /* Reduz o espaço entre cards */
+  }
+
+  /* Menos espaçamento no main */
+  main {
+    padding: 2rem 0; /* Reduz espaçamento */
+  }
+
+  /* Seção de notícias com menos padding */
+  .noticias {
+    padding: 1.5rem; /* Reduz espaçamento interno */
+  }
+}
+
+/* --------------------------------------------
+   CELULARES (até 480px)
+   -------------------------------------------- */
+@media (max-width: 480px) {
+  /* Menos espaço nas laterais */
+  .container {
+    padding: 0 15px; /* Reduz o espaçamento lateral */
+  }
+
+  /* Logo ainda menor */
+  .logo {
+    font-size: 1.75rem; /* Reduz mais o tamanho */
+  }
+
+  /* Títulos ainda menores */
+  .produtos h2,
+  .noticias h2 {
+    font-size: 1.75rem; /* Reduz mais o tamanho */
+  }
+
+  /* Grade de produtos em uma coluna */
+  .grade-produtos {
+    grid-template-columns: 1fr; /* Uma coluna apenas */
+    gap: 1.5rem; /* Espaço entre cards */
+  }
+
+  /* Imagens dos produtos um pouco menores */
+  .card img {
+    height: 220px; /* Reduz a altura */
+  }
+
+  /* Título do produto menor */
+  .card h3 {
+    font-size: 1rem; /* Reduz o tamanho */
+    min-height: auto; /* Remove altura mínima */
+  }
+
+  /* Notícias com menos espaçamento */
+  .noticias {
+    padding: 1.25rem; /* Reduz ainda mais */
+  }
+
+  .noticia {
+    padding: 1rem; /* Reduz espaçamento interno */
+  }
+
+  .noticia h3 {
+    font-size: 1.1rem; /* Reduz tamanho do título */
+  }
+
+  /* Resumo do carrinho com menos padding */
+  .resumo-carrinho {
+    padding: 1.5rem; /* Reduz espaçamento interno */
+    margin-top: 2rem; /* Reduz espaço acima */
+  }
+
+  /* Lista do resumo mais compacta */
+  .lista-resumo li {
+    padding: 0.75rem; /* Reduz espaçamento */
+    flex-direction: column; /* Coloca nome e preço em linhas separadas */
+    gap: 0.5rem; /* Espaço entre nome e preço */
+  }
+
+  /* Linha do total menor */
+  .linha-total {
+    font-size: 1.1rem; /* Reduz tamanho */
+  }
+
+  /* Botão de finalizar menor */
+  .btn-finalizar {
+    padding: 0.875rem 1.5rem; /* Reduz tamanho */
+    font-size: 1rem; /* Reduz fonte */
+  }
+}

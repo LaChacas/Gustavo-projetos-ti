@@ -1,0 +1,11 @@
+[
+  {
+    "nome": "Conta exemplo",
+    "servidor": "imap.exemplo.com",
+    "porta": 993,
+    "usuario": "usuario@exemplo.com",
+    "senha": "senha-de-aplicativo",
+    "protocolo": "imap"
+  }
+]
+

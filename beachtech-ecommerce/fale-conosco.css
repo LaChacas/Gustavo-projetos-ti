@@ -1,0 +1,493 @@
+/* ============================================
+   RESET E CONFIGURAÇÕES GLOBAIS
+   Remove margens e espaçamentos padrão do navegador
+   ============================================ */
+* {
+  margin: 0; /* Remove margem externa de todos os elementos */
+  padding: 0; /* Remove espaçamento interno de todos os elementos */
+  box-sizing: border-box; /* Faz o padding e border ficarem dentro da largura/altura definida */
+}
+
+/* --------------------------------------------
+   VARIÁVEIS DE CORES E ESTILOS
+   Define cores que serão usadas em todo o site
+   Para usar: var(--nome-da-variavel)
+   -------------------------------------------- */
+:root {
+  --primary-color: #2563eb; /* Azul principal do site */
+  --primary-hover: #1d4ed8; /* Azul mais escuro para hover (mouse em cima) */
+  --secondary-color: #64748b; /* Cor secundária (cinza azulado) */
+  --success-color: #10b981; /* Verde para mensagens de sucesso */
+  --error-color: #ef4444; /* Vermelho para mensagens de erro */
+  --text-color: #1e293b; /* Cor do texto principal (cinza escuro) */
+  --text-light: #64748b; /* Cor do texto mais claro */
+  --bg-color: #f8fafc; /* Cor de fundo da página (cinza bem claro) */
+  --white: #ffffff; /* Branco puro */
+  --border-color: #e2e8f0; /* Cor das bordas */
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.1); /* Sombra pequena */
+  --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.1); /* Sombra grande */
+}
+
+/* --------------------------------------------
+   ESTILO DO CORPO DA PÁGINA
+   Define a aparência geral de toda a página
+   -------------------------------------------- */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; /* Fonte do sistema */
+  line-height: 1.6; /* Espaçamento entre linhas do texto */
+  color: var(--text-color); /* Cor do texto */
+  background-color: var(--bg-color); /* Cor de fundo */
+}
+
+/* --------------------------------------------
+   CONTAINER
+   Centraliza o conteúdo e define largura máxima
+   -------------------------------------------- */
+
+/* ============================================
+   CABEÇALHO (HEADER)
+   Parte superior do site com logo e menu
+   ============================================ */
+.site-header {
+  background: url("https://cdn.magicdecor.in/com/2024/08/28151121/Aasma-Beach-Sunset-Serenity-Wallpaper-Mural.jpg"); /* Gradiente azul */
+  background-size: cover;
+  background-position: center; 
+  color: var(--white); /* Texto branco */
+  padding: 2rem 0; /* Espaçamento interno superior e inferior */
+  box-shadow: var(--shadow-lg); /* Sombra grande */
+}
+
+.header-inner {
+  text-align: center; /* Centraliza o texto */
+}
+
+/* Logo do site */
+.logo {
+  font-size: 2.5rem; /* Tamanho grande da fonte */
+  font-weight: 700; /* Negrito pesado */
+  margin-bottom: 0.5rem; /* Espaço abaixo */
+  letter-spacing: -0.5px; /* Aproxima levemente as letras */
+}
+
+/* Slogan/frase do site */
+.slogan {
+  font-size: 1.1rem; /* Tamanho médio */
+  margin-bottom: 1.5rem; /* Espaço abaixo */
+  opacity: 0.95; /* Levemente transparente */
+}
+
+/* --------------------------------------------
+   MENU DE NAVEGAÇÃO
+   -------------------------------------------- */
+.barra_de_navegacao {
+  display: flex; /* Coloca os links lado a lado */
+  justify-content: center; /* Centraliza os links */
+  gap: 1rem; /* Espaço entre os links */
+  flex-wrap: wrap; /* Permite quebrar linha em telas pequenas */
+}
+
+/* Estilo de cada link do menu */
+.barra_de_navegacao a {
+  color: var(--white); /* Texto branco */
+  text-decoration: none; /* Remove sublinhado */
+  padding: 0.6rem 1.2rem; /* Espaçamento interno */
+  border-radius: 8px; /* Cantos arredondados */
+  transition: all 0.3s ease; /* Animação suave de 0.3 segundos */
+  font-weight: 500; /* Negrito médio */
+  background-color: rgba(255, 255, 255, 0.1); /* Fundo branco semi-transparente */
+}
+
+/* Quando passa o mouse sobre o link */
+.barra_de_navegacao a:hover {
+  background-color: rgba(255, 255, 255, 0.2); /* Fundo mais visível */
+  transform: translateY(-2px); /* Move 2 pixels para cima */
+}
+
+/* Link da página atual */
+.barra_de_navegacao a[aria-current="page"] {
+  background-color: rgba(255, 255, 255, 0.25); /* Fundo ainda mais visível */
+  font-weight: 600; /* Mais negrito */
+}
+
+/* ============================================
+   CONTEÚDO PRINCIPAL
+   ============================================ */
+main {
+  min-height: calc(100vh - 200px); /* Altura mínima: altura da tela menos 200px */
+}
+
+.contact-section {
+  padding: 3rem 0; /* Espaçamento superior e inferior */
+}
+
+/* Título principal da seção */
+.contact-section h2 {
+  font-size: 2.5rem; /* Tamanho grande */
+  text-align: center; /* Centralizado */
+  margin-bottom: 1rem; /* Espaço abaixo */
+  color: var(--text-color); /* Cor do texto */
+}
+
+/* Texto introdutório */
+.intro {
+  text-align: center; /* Centralizado */
+  color: var(--text-light); /* Cor cinza clara */
+  font-size: 1.1rem; /* Tamanho um pouco maior */
+  margin-bottom: 3rem; /* Espaço grande abaixo */
+}
+
+/* ============================================
+   FORMULÁRIO
+   Estilização do formulário de contato
+   ============================================ */
+form {
+  max-width: 700px; /* Largura máxima do formulário */
+  margin: 0 auto; /* Centraliza o formulário */
+  background: var(--white); /* Fundo branco */
+  padding: 2.5rem; /* Espaçamento interno */
+  border-radius: 12px; /* Cantos bem arredondados */
+  box-shadow: var(--shadow-lg); /* Sombra grande (efeito de elevação) */
+}
+
+/* Grupo de cada campo do formulário */
+.form-group {
+  margin-bottom: 1.5rem; /* Espaço entre os campos */
+}
+
+/* Labels (títulos dos campos) */
+label {
+  display: block; /* Cada label em uma linha */
+  margin-bottom: 0.5rem; /* Espaço abaixo do label */
+  font-weight: 600; /* Negrito */
+  color: var(--text-color); /* Cor do texto */
+  font-size: 0.95rem; /* Tamanho da fonte */
+}
+
+/* --------------------------------------------
+   CAMPOS DE INPUT (texto, email, telefone, etc)
+   -------------------------------------------- */
+input,
+select,
+textarea {
+  width: 100%; /* Ocupa toda a largura disponível */
+  padding: 0.75rem 1rem; /* Espaçamento interno */
+  border: 2px solid var(--border-color); /* Borda cinza clara */
+  border-radius: 8px; /* Cantos arredondados */
+  font-size: 1rem; /* Tamanho da fonte */
+  font-family: inherit; /* Usa a mesma fonte do site */
+  transition: all 0.3s ease; /* Animação suave nas mudanças */
+  background-color: var(--white); /* Fundo branco */
+}
+
+/* Quando o campo está em foco (usuário clicou nele) */
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none; /* Remove a borda azul padrão do navegador */
+  border-color: var(--primary-color); /* Muda a borda para azul */
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1); /* Adiciona brilho azul ao redor */
+}
+
+/* Quando o campo está inválido (com erro) */
+input.invalid,
+select.invalid,
+textarea.invalid {
+  border-color: var(--error-color); /* Borda vermelha */
+}
+
+/* Campo inválido em foco */
+input.invalid:focus,
+select.invalid:focus,
+textarea.invalid:focus {
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1); /* Brilho vermelho ao redor */
+}
+
+/* Campo de texto grande (textarea) */
+textarea {
+  resize: vertical; /* Permite redimensionar apenas verticalmente */
+  min-height: 120px; /* Altura mínima */
+}
+
+/* Contador de caracteres */
+.char-count {
+  display: block; /* Em uma linha separada */
+  margin-top: 0.3rem; /* Pequeno espaço acima */
+  font-size: 0.85rem; /* Fonte pequena */
+  color: var(--text-light); /* Cor cinza */
+}
+
+/* Mensagens de erro embaixo dos campos */
+.error-message {
+  display: block; /* Em uma linha separada */
+  color: var(--error-color); /* Texto vermelho */
+  font-size: 0.85rem; /* Fonte pequena */
+  margin-top: 0.3rem; /* Pequeno espaço acima */
+  min-height: 1.2rem; /* Altura mínima para não deslocar o layout */
+}
+
+/* ============================================
+   BOTÕES
+   Estilização dos botões do formulário
+   ============================================ */
+
+/* Container dos botões (Enviar e Limpar) */
+.form-actions {
+  display: flex; /* Coloca os botões lado a lado */
+  gap: 1rem; /* Espaço entre os botões */
+  margin-top: 2rem; /* Espaço acima dos botões */
+}
+
+/* Estilo base de todos os botões */
+button {
+  padding: 0.875rem 2rem; /* Espaçamento interno */
+  border: none; /* Remove borda padrão */
+  border-radius: 8px; /* Cantos arredondados */
+  font-size: 1rem; /* Tamanho da fonte */
+  font-weight: 600; /* Negrito */
+  cursor: pointer; /* Muda o cursor para "mãozinha" */
+  transition: all 0.3s ease; /* Animação suave */
+  font-family: inherit; /* Usa a mesma fonte do site */
+}
+
+/* Botão principal (Enviar) - Azul */
+.btn-primary {
+  background-color: var(--primary-color); /* Fundo azul */
+  color: var(--white); /* Texto branco */
+  flex: 1; /* Ocupa o espaço disponível */
+}
+
+/* Quando passa o mouse sobre o botão Enviar */
+.btn-primary:hover {
+  background-color: var(--primary-hover); /* Azul mais escuro */
+  transform: translateY(-2px); /* Move 2 pixels para cima */
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3); /* Adiciona sombra azul */
+}
+
+/* Botão secundário (Limpar) - Branco com borda */
+.btn-secondary {
+  background-color: var(--white); /* Fundo branco */
+  color: var(--secondary-color); /* Texto cinza */
+  border: 2px solid var(--border-color); /* Borda cinza */
+}
+
+/* Quando passa o mouse sobre o botão Limpar */
+.btn-secondary:hover {
+  background-color: var(--bg-color); /* Fundo cinza bem claro */
+  border-color: var(--secondary-color); /* Borda cinza mais escura */
+}
+
+/* ============================================
+   MENSAGENS DE STATUS
+   Mensagens que aparecem após enviar o formulário
+   ============================================ */
+.status-message {
+  margin-top: 1.5rem; /* Espaço acima */
+  padding: 1rem; /* Espaçamento interno */
+  border-radius: 8px; /* Cantos arredondados */
+  text-align: center; /* Texto centralizado */
+  font-weight: 500; /* Negrito médio */
+}
+
+/* Mensagem de sucesso (verde) */
+.status-message.success {
+  background-color: #d1fae5; /* Fundo verde claro */
+  color: #065f46; /* Texto verde escuro */
+  border: 1px solid #10b981; /* Borda verde */
+}
+
+/* Mensagem de erro (vermelho) */
+.status-message.error {
+  background-color: #fee2e2; /* Fundo vermelho claro */
+  color: #991b1b; /* Texto vermelho escuro */
+  border: 1px solid var(--error-color); /* Borda vermelha */
+}
+
+/* Mensagem de "enviando..." (azul) */
+.status-message.sending {
+  background-color: #dbeafe; /* Fundo azul claro */
+  color: #1e40af; /* Texto azul escuro */
+  border: 1px solid var(--primary-color); /* Borda azul */
+}
+
+/* Nota sobre política de privacidade */
+.privacy-note {
+  margin-top: 1.5rem; /* Espaço acima */
+  text-align: center; /* Centralizado */
+}
+
+.privacy-note small {
+  color: var(--text-light); /* Texto cinza */
+}
+
+.privacy-note a {
+  color: var(--primary-color); /* Link azul */
+  text-decoration: none; /* Sem sublinhado */
+}
+
+/* Link da política quando passa o mouse */
+.privacy-note a:hover {
+  text-decoration: underline; /* Adiciona sublinhado */
+}
+
+/* ============================================
+   INFORMAÇÕES DE CONTATO (ASIDE)
+   Seção com dados da empresa e redes sociais
+   ============================================ */
+.contact-info {
+  background-color: var(--white); /* Fundo branco */
+  padding: 3rem 0; /* Espaçamento superior e inferior */
+  border-top: 1px solid var(--border-color); /* Borda fina no topo */
+}
+
+/* Grade de 3 colunas com as informações */
+.info-grid {
+  display: grid; /* Usa sistema de grade */
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* 3 colunas que se adaptam */
+  gap: 2rem; /* Espaço entre as colunas */
+}
+
+/* Cada cartão de informação */
+.info-card {
+  padding: 1.5rem; /* Espaçamento interno */
+  background-color: var(--bg-color); /* Fundo cinza claro */
+  border-radius: 12px; /* Cantos arredondados */
+  border: 1px solid var(--border-color); /* Borda cinza clara */
+}
+
+/* Título de cada cartão */
+.info-card h3 {
+  color: var(--primary-color); /* Título azul */
+  margin-bottom: 1rem; /* Espaço abaixo */
+  font-size: 1.3rem; /* Tamanho médio-grande */
+}
+
+/* Parágrafos dentro dos cartões */
+.info-card p {
+  margin-bottom: 0.75rem; /* Espaço abaixo */
+  color: var(--text-color); /* Cor do texto */
+}
+
+/* Listas ordenadas (1, 2, 3...) */
+.info-card ol {
+  padding-left: 1.5rem; /* Espaço à esquerda para os números */
+}
+
+/* Itens da lista */
+.info-card li {
+  margin-bottom: 0.5rem; /* Espaço entre os itens */
+  color: var(--text-color); /* Cor do texto */
+}
+
+/* Links das redes sociais */
+.social-links {
+  display: flex; /* Coloca os links lado a lado */
+  gap: 1rem; /* Espaço entre os links */
+  margin-top: 1rem; /* Espaço acima */
+}
+
+.social-links a {
+  color: var(--primary-color); /* Links azuis */
+  text-decoration: none; /* Sem sublinhado */
+  font-weight: 500; /* Negrito médio */
+  transition: color 0.3s ease; /* Animação suave na mudança de cor */
+}
+
+/* Quando passa o mouse sobre o link */
+.social-links a:hover {
+  color: var(--primary-hover); /* Azul mais escuro */
+  text-decoration: underline; /* Adiciona sublinhado */
+}
+
+/* ============================================
+   RODAPÉ (FOOTER)
+   Parte inferior da página
+   ============================================ */
+.site-footer {
+  background-color: var(--text-color); /* Fundo cinza escuro */
+  color: var(--white); /* Texto branco */
+  padding: 2rem 0; /* Espaçamento superior e inferior */
+  text-align: center; /* Texto centralizado */
+  margin-top: 3rem; /* Espaço grande acima */
+}
+
+/* ============================================
+   RESPONSIVIDADE
+   Ajustes para diferentes tamanhos de tela
+   ============================================ */
+
+/* --------------------------------------------
+   TABLETS E TELAS MÉDIAS (até 768px)
+   -------------------------------------------- */
+@media (max-width: 768px) {
+  /* Logo menor */
+  .logo {
+    font-size: 2rem; /* Reduz o tamanho */
+  }
+
+  /* Slogan menor */
+  .slogan {
+    font-size: 1rem; /* Reduz o tamanho */
+  }
+
+  /* Menu em coluna (um link embaixo do outro) */
+  .barra_de_navegacao {
+    flex-direction: column; /* Muda de linha para coluna */
+    gap: 0.5rem; /* Reduz o espaço entre os links */
+  }
+
+  /* Cada link do menu ocupa toda a largura */
+  .barra_de_navegacao a {
+    display: block; /* Cada link em uma linha */
+    text-align: center; /* Centraliza o texto */
+  }
+
+  /* Título menor */
+  .contact-section h2 {
+    font-size: 2rem; /* Reduz o tamanho */
+  }
+
+  /* Formulário com menos espaçamento */
+  form {
+    padding: 1.5rem; /* Reduz o espaçamento interno */
+  }
+
+  /* Botões em coluna (um embaixo do outro) */
+  .form-actions {
+    flex-direction: column; /* Muda de linha para coluna */
+  }
+
+  /* Grade de informações em uma coluna */
+  .info-grid {
+    grid-template-columns: 1fr; /* Uma coluna apenas */
+  }
+}
+
+/* --------------------------------------------
+   CELULARES (até 480px)
+   -------------------------------------------- */
+@media (max-width: 480px) {
+  /* Menos espaço nas laterais */
+  .container {
+    padding: 0 15px; /* Reduz o espaçamento lateral */
+  }
+
+  /* Logo ainda menor */
+  .logo {
+    font-size: 1.75rem; /* Reduz mais o tamanho */
+  }
+
+  /* Título ainda menor */
+  .contact-section h2 {
+    font-size: 1.75rem; /* Reduz mais o tamanho */
+  }
+
+  /* Formulário com ainda menos espaçamento */
+  form {
+    padding: 1.25rem; /* Reduz ainda mais o espaçamento */
+  }
+
+  /* Botões menores */
+  button {
+    padding: 0.75rem 1.5rem; /* Reduz o tamanho dos botões */
+  }
+}
